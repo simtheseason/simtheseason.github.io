@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1c0a2b">
+<title>Sim The Season Games</title>
+<meta name="description" content="Daily football games from Sim The Season: Guess the Player, Beat THE SIM, Then vs Now, Football Grid, Higher or Lower, Imposter, Penalties and Budget XI. New puzzles every day.">
+<link rel="canonical" href="https://simtheseason.github.io/">
+<link rel="icon" href="favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website"><meta property="og:url" content="https://simtheseason.github.io/">
+<meta property="og:title" content="Sim The Season Games">
+<meta property="og:description" content="8 daily football games: Guess the Player, Beat THE SIM, Football Grid, Penalties and more. New puzzles every day.">
+<meta property="og:image" content="https://simtheseason.github.io/og-image.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+<div id="app">
+<div class="pitch"></div>
+
+<section id="hub" class="screen" aria-label="Choose a game">
+  <div class="hubbg" aria-hidden="true"><div class="lines" id="hubLines"></div><i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i></div>
+  <div class="lights" aria-hidden="true"><i></i><i></i></div>
+  <header style="position:relative;z-index:2">
+    <span class="brand">SIM THE <b>SEASON</b></span>
+    <button class="icon" id="setBtn" aria-label="Settings: text size, motion, vibration">⚙</button>
+  </header>
+  <svg class="sim" viewBox="0 0 132 132" aria-hidden="true">
+    <rect x="62" y="4" width="8" height="18" rx="4" fill="#FF3F8E"/><circle cx="66" cy="6" r="6" fill="#FF3F8E"/>
+    <rect x="12" y="20" width="108" height="96" rx="30" fill="#f1ecf7"/><rect x="22" y="34" width="88" height="56" rx="20" fill="#10051a"/>
+    <g class="eye"><circle cx="48" cy="62" r="14" fill="#fff"/><circle class="pupil" cx="48" cy="62" r="6" fill="#FF3F8E"/></g>
+    <g class="eye"><circle cx="84" cy="62" r="14" fill="#fff"/><circle class="pupil" cx="84" cy="62" r="6" fill="#FF3F8E"/></g>
+    <rect x="50" y="98" width="32" height="6" rx="3" fill="#10051a" opacity=".5"/>
+  </svg>
+  <h1><span>PICK YOUR</span> <em>GAME</em></h1>
+  <p class="sub">Eight football games from Sim The Season. New puzzles every day.</p>
+  <div class="ticker" role="region" aria-label="Latest Premier League results"><div id="tick"></div></div>
+  <div class="wave" aria-hidden="true"><svg viewBox="0 0 800 46" preserveAspectRatio="none"><path d="M0 26 Q50 10 100 26 T200 26 T300 26 T400 26 T500 26 T600 26 T700 26 T800 26" fill="none" stroke="#C6FF00" stroke-opacity=".55" stroke-width="2"/></svg><svg viewBox="0 0 800 46" preserveAspectRatio="none"><path d="M0 30 Q50 44 100 30 T200 30 T300 30 T400 30 T500 30 T600 30 T700 30 T800 30" fill="none" stroke="#FF3F8E" stroke-opacity=".5" stroke-width="2"/></svg></div>
+  <div class="games">
+    <button class="gt wide c1 reveal" id="goGTP"><b>Guess the Player</b><span class="d">Mystery players, career paths, trophies and Niche or Nah.</span><span class="stt" id="s1"></span><svg class="art" viewBox="0 0 120 120" aria-hidden="true"><g transform="rotate(-12 60 60)"><rect x="22" y="14" width="62" height="88" rx="10" fill="#2a1040" stroke="#C6FF00" stroke-width="4"/><rect x="40" y="22" width="62" height="88" rx="10" fill="#FF3F8E"/><text x="71" y="83" font-family="Anton,Impact,sans-serif" font-size="58" fill="#14061F" text-anchor="middle">?</text></g></svg></button>
+    <button class="gt c2 reveal" id="goSIM"><b>Beat THE SIM</b><span class="d">Predict real Premier League scores.</span><span class="stt" id="s2"></span><svg class="art" viewBox="0 0 120 120" aria-hidden="true"><rect x="56" y="6" width="8" height="16" rx="4" fill="#C6FF00"/><circle cx="60" cy="8" r="7" fill="#C6FF00"/><rect x="14" y="22" width="92" height="80" rx="26" fill="#f1ecf7"/><rect x="24" y="34" width="72" height="44" rx="16" fill="#14061F"/><circle cx="45" cy="56" r="10" fill="#C6FF00"/><circle cx="75" cy="56" r="10" fill="#C6FF00"/><rect x="44" y="86" width="32" height="6" rx="3" fill="#14061F" opacity=".4"/></svg></button>
+    <button class="gt c3 reveal" id="goTVN"><b>Then vs Now</b><span class="d">Which came first? What year?</span><span class="stt" id="s3"></span><svg class="art" viewBox="0 0 120 120" aria-hidden="true"><g transform="rotate(-10 60 60)"><rect x="8" y="30" width="104" height="64" rx="8" fill="#14061F" stroke="#A98CFF" stroke-width="4"/><rect x="22" y="42" width="76" height="26" rx="4" fill="#FF3F8E"/><circle cx="40" cy="55" r="8" fill="#14061F"/><circle cx="80" cy="55" r="8" fill="#14061F"/><rect x="34" y="76" width="52" height="10" rx="2" fill="#A98CFF"/><text x="60" y="60" font-family="Anton,Impact,sans-serif" font-size="10" fill="#14061F" text-anchor="middle">1992–2026</text></g></svg></button>
+    <button class="gt c4 reveal" id="goGRID"><b>Football Grid</b><span class="d">One player for both clubs, nine times.</span><span class="stt" id="sGrid"></span><svg class="art sm" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="32" height="32" rx="4" stroke="#A98CFF"/><path d="M8 19h32M8 29h32M19 8v32M29 8v32" stroke="#A98CFF"/><rect x="20" y="20" width="8" height="8" fill="#C6FF00" stroke="none"/></svg></button>
+    <button class="gt c5 reveal" id="goHOL"><b>Higher or Lower</b><span class="d">Who scored more Premier League goals?</span><span class="stt" id="sHol"></span><svg class="art sm" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 30l9-12 9 12" stroke="#C6FF00"/><path d="M15 38h18" stroke="#FF3F8E"/></svg></button>
+    <button class="gt c6 reveal" id="goIMP"><b>Imposter</b><span class="d">Five players. One doesn't belong.</span><span class="stt" id="sImp"></span><svg class="art sm" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="18" r="5" stroke="#A98CFF"/><circle cx="32" cy="18" r="5" stroke="#A98CFF"/><circle cx="24" cy="33" r="6" stroke="#FF3F8E"/><path d="M21 32h6" stroke="#FF3F8E"/></svg></button>
+    <button class="gt c7 reveal" id="goPENS"><b>Penalties</b><span class="d">Shootout against THE SIM.</span><span class="stt" id="sPens"></span><svg class="art sm" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 30V12h36v18" stroke="#f1ecf7"/><circle cx="24" cy="37" r="5" stroke="#C6FF00"/><path d="M24 32l8-14" stroke="#C6FF00" stroke-dasharray="2 4"/></svg></button>
+    <button class="gt wide c8 reveal" id="goXI"><b>Budget XI</b><span class="d">Build a 4-3-3 from stars or icons. THE SIM plays two seasons, cups and Europe.</span><span class="stt" id="sXi"></span><svg class="art" viewBox="0 0 120 120" aria-hidden="true"><rect x="14" y="16" width="92" height="88" rx="10" fill="#1f5d2e" stroke="#f1ecf7" stroke-width="3"/><path d="M14 60h92" stroke="#f1ecf7" stroke-width="2"/><circle cx="60" cy="60" r="12" fill="none" stroke="#f1ecf7" stroke-width="2"/><g fill="#C6FF00"><circle cx="60" cy="92" r="5"/><circle cx="32" cy="76" r="5"/><circle cx="50" cy="78" r="5"/><circle cx="70" cy="78" r="5"/><circle cx="88" cy="76" r="5"/><circle cx="38" cy="52" r="5"/><circle cx="60" cy="48" r="5"/><circle cx="82" cy="52" r="5"/><circle cx="34" cy="30" r="5"/><circle cx="60" cy="26" r="5"/><circle cx="86" cy="30" r="5"/></g></svg></button>
+  </div>
+  <a class="chan" href="https://www.youtube.com/@simtheseason" target="_blank" rel="noopener"><span class="yt" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M9 7l8 5-8 5z" fill="#C6FF00"/></svg></span><span><b>Watch THE SIM on YouTube</b><span>Simulated seasons, transfers and rivalries, recreated. New Shorts every day.</span></span></a>
+  <div style="display:flex;gap:8px;margin-bottom:10px"><button class="btn ghost sm" id="shareSite" style="flex:1">Share these games</button><a class="btn ghost sm" style="flex:1;text-align:center;text-decoration:none" href="https://www.youtube.com/@simtheseason" target="_blank" rel="noopener">YouTube channel</a></div>
+  <p class="foot">Made by Sim The Season. Not affiliated with EA, any club or league. Ratings, values and Sim predictions are our own estimates, not tips.</p>
+</section>
+
+<section id="hol" class="screen hidden" aria-label="Higher or Lower"><header><button class="icon" data-to="hub" aria-label="Back to games">‹</button><span class="brand">HIGHER <b>OR LOWER</b></span><span class="tvnScore" id="holPts" aria-label="Streak">0</span></header><div id="holBody" class="gbody"></div></section>
+<section id="grid" class="screen hidden" aria-label="Football Grid"><header><button class="icon" data-to="hub" aria-label="Back to games">‹</button><span class="brand">FOOTBALL <b>GRID</b></span><span class="tvnScore" id="gridPts" aria-label="Squares filled">0</span></header><div id="gridBody" class="gbody"></div></section>
+<section id="imp" class="screen hidden" aria-label="Imposter"><header><button class="icon" data-to="hub" aria-label="Back to games">‹</button><span class="brand"><b>IMPOSTER</b></span><span class="tvnScore" id="impPts" aria-label="Points">0</span></header><div id="impBody" class="gbody"></div></section>
+<section id="pens" class="screen hidden" aria-label="Penalty Shootout"><header><button class="icon" data-to="hub" aria-label="Back to games">‹</button><span class="brand">PENALTIES <b>VS THE SIM</b></span><span style="width:40px"></span></header><div id="pensBody" class="gbody"></div></section>
+<section id="xi" class="screen hidden" aria-label="Budget XI"><header><button class="icon" data-to="hub" aria-label="Back to games">‹</button><span class="brand">BUDGET <b>XI</b></span><span style="width:40px"></span></header><div id="xiBody" class="gbody"></div></section>
+
+<section id="sim" class="screen hidden" aria-label="Beat THE SIM">
+  <header><button class="icon" data-to="hub" aria-label="Back to games">‹</button><span class="brand">BEAT <b>THE SIM</b></span><span style="width:40px"></span></header>
+  <div class="seg" role="tablist" aria-label="Which round"><button role="tab" id="tabNext" aria-selected="true">This week</button><button role="tab" id="tabLast" aria-selected="false">Last round</button><button role="tab" id="tabUnl" aria-selected="false">∞ Unlimited</button></div>
+  <div class="vs" aria-live="polite"><div class="who"><span class="tvnScore" id="youPts">–</span><small>You</small></div>
+    <svg class="mini" viewBox="0 0 132 132" aria-hidden="true"><rect x="12" y="20" width="108" height="96" rx="30" fill="#f1ecf7"/><rect x="22" y="34" width="88" height="56" rx="20" fill="#10051a"/><circle cx="48" cy="62" r="11" fill="#35e08f"/><circle cx="84" cy="62" r="11" fill="#35e08f"/></svg>
+    <div class="who"><span class="tvnScore" id="simPts">–</span><small>THE SIM</small></div></div>
+  <p class="hint2" id="simHint"></p>
+  <div id="fxList"></div>
+  <div class="sticky"><button class="btn" id="lockBtn">Lock in my predictions</button></div>
+</section>
+
+<section id="tvn" class="screen hidden" aria-label="Then vs Now">
+  <header><button class="icon" data-to="hub" aria-label="Back to games">‹</button><span class="brand">THEN <b>VS NOW</b></span><span class="tvnScore" id="tvnPts" aria-label="Points">0</span></header>
+  <div class="seg" role="tablist" aria-label="Game type"><button role="tab" id="tabFirst" aria-selected="true">Which came first?</button><button role="tab" id="tabYear" aria-selected="false">Guess the year</button></div>
+  <div class="qnum" id="tvnBar"></div>
+  <div id="tvnBody" style="display:flex;flex-direction:column;flex:1"></div>
+</section>
+
+<section id="home" class="screen hidden" aria-label="Guess the Player">
+  <canvas id="ring" width="480" height="480" aria-hidden="true"></canvas>
+  <header style="position:relative;z-index:2">
+    <button class="icon" data-to="hub" aria-label="Back to all games">‹</button>
+    <div style="display:flex;gap:8px"><button class="icon" id="lbBtn" aria-label="Your leaderboard"><svg viewBox="0 0 32 32" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><path d="M10 5h12v7a6 6 0 0 1-12 0z"/><path d="M10 7H6a4 4 0 0 0 4 6M22 7h4a4 4 0 0 1-4 6M16 18v5M11 27h10l-1-4h-8z"/></svg></button><button class="icon how" aria-label="How to play">?</button></div>
+  </header>
+  <svg class="sim" viewBox="0 0 132 132" aria-label="THE SIM, the robot mascot">
+    <rect x="62" y="4" width="8" height="18" rx="4" fill="#FF3F8E"/><circle cx="66" cy="6" r="6" fill="#FF3F8E"/>
+    <rect x="12" y="20" width="108" height="96" rx="30" fill="#f1ecf7"/><rect x="22" y="34" width="88" height="56" rx="20" fill="#10051a"/>
+    <g class="eye"><circle cx="48" cy="62" r="14" fill="#fff"/><circle class="pupil" cx="48" cy="62" r="6" fill="#FF3F8E"/></g>
+    <g class="eye"><circle cx="84" cy="62" r="14" fill="#fff"/><circle class="pupil" cx="84" cy="62" r="6" fill="#FF3F8E"/></g>
+    <rect x="50" y="98" width="32" height="6" rx="3" fill="#10051a" opacity=".5"/>
+  </svg>
+  <h1 id="title"><span class="k">GUESS</span> <span class="k">THE</span> <em class="k">PLAYER</em></h1>
+  <p class="sub">New puzzles every day. Proper ball knowledge only.</p>
+  <div class="flaprow">
+    <div class="flapbox"><div class="flap" id="fStreak"></div><small>Day streak</small></div>
+    <div class="flapbox"><div class="flap" id="fToday"></div><small>Today</small></div>
+    <div class="flapbox"><div class="flap" id="fDay"></div><small>Day no.</small></div>
+  </div>
+  <div class="modes" id="modes"></div>
+  <p class="note" style="position:relative;z-index:2;text-align:center">Daily puzzles count for your leaderboard. Unlimited is just for fun.</p>
+</section>
+
+<section id="play" class="screen hidden" aria-label="Game">
+  <header>
+    <button class="icon back" aria-label="Back to home">‹</button>
+    <span class="brand" id="modeLbl"></span>
+    <button class="icon how" aria-label="How to play">?</button>
+  </header>
+  <div class="topline">
+    <div class="pts"><span id="pts">10</span><small>points left</small></div>
+    <div class="lives" id="lives" role="img" aria-label="3 guesses left"><i></i><i></i><i></i></div>
+  </div>
+  <p class="prompt" id="prompt"></p>
+  <div id="board"></div>
+  <div class="guess">
+    <div id="sugg" role="listbox" hidden></div>
+    <div class="guessrow" id="guessrow">
+      <label class="sr" for="inp">Your guess</label>
+      <input id="inp" placeholder="Type a player…" autocomplete="off" autocapitalize="words" role="combobox" aria-controls="sugg" aria-expanded="false" enterkeyhint="go">
+      <button class="go" id="go">Guess</button>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px"><div class="wrongs" id="wrongs" aria-live="polite"></div><button class="hintBtn" id="hintBtn">Hint: initials (−2)</button></div>
+  </div>
+</section>
+
+<section id="niche" class="screen hidden" aria-label="Niche or Nah">
+  <header>
+    <button class="icon back" aria-label="Back to home">‹</button>
+    <span class="brand">NICHE <b>OR NAH</b></span>
+    <span class="nicheTotal" id="nTotal" aria-label="Total points">0</span>
+  </header>
+  <div class="qnum" id="qnum"></div>
+  <div class="qcard"><span class="lab" id="qLab">Question 1 of 10</span><h2 id="qText"></h2></div>
+  <div class="meter" aria-hidden="true"><div class="bar"><div class="pin" id="pin"></div></div><div class="ends"><span>Everyone says it (1)</span><span>Proper niche (10)</span></div></div>
+  <div class="verdict" id="verdict" aria-live="polite"></div>
+  <div class="guess" style="margin-top:auto">
+    <div id="nSugg" role="listbox" hidden style="position:absolute;left:0;right:0;bottom:100%;margin-bottom:6px;background:var(--card);border-radius:12px;overflow:hidden;box-shadow:0 -10px 30px #0009;z-index:5"></div>
+    <div class="guessrow" id="nRow">
+      <label class="sr" for="nInp">Your answer</label>
+      <input id="nInp" placeholder="Type one player…" autocomplete="off" role="combobox" aria-controls="nSugg" aria-expanded="false" autocapitalize="words" enterkeyhint="go">
+      <button class="go" id="nGo">Go</button>
+    </div>
+    <button class="btn" id="nNext" hidden>Next question</button>
+    <button class="btn ghost sm" id="nSkip" style="margin:8px auto 0;display:block">Pass (0 points)</button>
+  </div>
+</section>
+
+<section id="result" class="screen hidden" aria-label="Result">
+  <div class="big" id="bigTxt" aria-live="polite"></div>
+  <div class="reveal"><div class="nm" id="rName"></div><div class="meta" id="rMeta"></div></div>
+  <div class="sharegrid" id="shareGrid"></div>
+  <div class="flaprow"><div class="flapbox"><div class="flap" id="fScore"></div><small>Score</small></div><div class="flapbox"><div class="flap" id="fTodayR"></div><small>Today total</small></div></div>
+  <p class="next" id="nextTxt"></p>
+  <a class="ytl" href="https://www.youtube.com/@simtheseason" target="_blank" rel="noopener" style="margin:0 0 12px">▶ Watch THE SIM on YouTube</a>
+  <div class="stack">
+    <button class="btn" id="share">Share result</button>
+    <button class="btn ghost" id="again"></button>
+    <button class="btn ghost" id="toNext">Next mode</button>
+    <button class="btn ghost back">Home</button>
+  </div>
+</section>
+
+<section id="board2" class="screen hidden lb" aria-label="Your leaderboard">
+  <header><button class="icon back" aria-label="Back to home">‹</button><span class="brand">YOUR <b>LEADERBOARD</b></span><span style="width:40px"></span></header>
+  <h3>Today</h3><div id="lbToday"></div>
+  <h3>Your best days</h3><div id="lbBest"></div>
+  <h3>Niche or Nah best scores</h3><div id="lbNiche"></div>
+  <p class="note">Scores are saved on this phone. In the real app, this becomes a leaderboard against your mates and everyone else who plays.</p>
+</section>
+</div>
+
+<div id="how" class="hidden" role="dialog" aria-modal="true" aria-label="How to play">
+  <div>
+    <div class="book">
+      <div class="page" style="z-index:4"><h2>Four games a day</h2><p><span class="pk">Mystery Player</span>: flip clue cards to work out who it is.</p><p><span class="pk">Career Path</span>: only his clubs, one at a time.</p><p><span class="pk">Trophy Cabinet</span>: only what he won and did.</p><p><span class="pk">Niche or Nah</span>: 10 questions, the more niche your answer, the more points.</p><div class="num">1 / 4</div></div>
+      <div class="page" style="z-index:3"><h2>Guessing games</h2><p>You start on <span class="pk">10 points</span>.</p><p>Every clue you flip, or club you reveal, costs <b>1</b>. A wrong guess costs <b>2</b> and smashes the screen.</p><p>Three wrong guesses and he's gone.</p><div class="num">2 / 4</div></div>
+      <div class="page" style="z-index:2"><h2>Niche or Nah</h2><p>"Name a Man United player." Rooney? Everyone says Rooney: <b>1 point</b>.</p><p>Van Persie scores more. Djemba-Djemba? <span class="pk">10 points</span>.</p><p>Wrong answers score 0. One answer per question.</p><div class="num">3 / 4</div></div>
+      <div class="page" style="z-index:1"><h2>Every day</h2><p>New puzzles at midnight. Each daily game can be played <b>once</b>.</p><p>Keep your <span class="pk">day streak</span> going and beat your best total on your leaderboard.</p><p>Tap <b>∞ Unlimited</b> on any game for as many extra rounds as you want. Finished a daily? Tap <b>Replay</b>.</p><div class="num">4 / 4</div></div>
+    </div>
+    <div class="bookbtns"><button class="btn ghost" id="bookPrev">Back</button><button class="btn" id="bookNext">Next</button></div>
+  </div>
+</div>
+<div id="settings" class="hidden" role="dialog" aria-modal="true" aria-label="Settings">
+  <div class="sheet">
+    <h2>Settings</h2>
+    <button class="tog" role="switch" data-k="bigtext"><span>Bigger text<small>Makes everything easier to read</small></span><span class="sw"></span></button>
+    <button class="tog" role="switch" data-k="contrast"><span>High contrast<small>Brighter text and borders</small></span><span class="sw"></span></button>
+    <button class="tog" role="switch" data-k="rm"><span>Reduce motion<small>Turns off moving effects</small></span><span class="sw"></span></button>
+    <button class="tog" role="switch" data-k="sound"><span>Sound effects<small>Clicks, goals and cheers</small></span><span class="sw"></span></button>
+    <button class="tog" role="switch" data-k="crowd"><span>Crowd ambience<small>Soft stadium noise in the background</small></span><span class="sw"></span></button>
+    <button class="tog" role="switch" data-k="novib"><span>No vibration</span><span class="sw"></span></button>
+    <button class="btn" id="setDone" style="margin-top:16px">Done</button>
+  </div>
+</div>
+
+<div id="xiPick" class="hidden" role="dialog" aria-modal="true" aria-label="Choose a player"><div class="sheet"><h2 id="xiPickT">Choose</h2><label class="sr" for="xiFind">Search players</label><input id="xiFind" placeholder="Search a player…" autocomplete="off" style="width:100%;margin-bottom:8px"><div class="psort" role="group" aria-label="Sort players"><button data-s="r" aria-pressed="true">Top rated</button><button data-s="v">Cheapest</button><button data-s="b">Best value</button><button data-s="a">Youngest</button></div><div class="phead" aria-hidden="true"><span>OVR</span><span>Player</span><span>Age</span><span>Value</span></div><div id="xiList"></div><button class="btn ghost" id="xiClose" style="margin-top:12px">Close</button></div></div>
+
+<canvas id="shards"></canvas><canvas id="ripples"></canvas>
+
+<script src="js1.js"></script><script src="js2.js"></script>
+<script src="js3.js"></script><script src="js4.js"></script>
+<script src="js5.js"></script>
+</body>
+</html>
+
+</body></html>

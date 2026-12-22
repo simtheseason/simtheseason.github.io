@@ -50,6 +50,7 @@
     <button class="gt wide c8 reveal" id="goXI"><b>Budget XI</b><span class="d">Build a 4-3-3 from stars or icons. THE SIM plays two seasons, cups and Europe.</span><span class="stt" id="sXi"></span><svg class="art" viewBox="0 0 120 120" aria-hidden="true"><rect x="14" y="16" width="92" height="88" rx="10" fill="#1f5d2e" stroke="#f1ecf7" stroke-width="3"/><path d="M14 60h92" stroke="#f1ecf7" stroke-width="2"/><circle cx="60" cy="60" r="12" fill="none" stroke="#f1ecf7" stroke-width="2"/><g fill="#C6FF00"><circle cx="60" cy="92" r="5"/><circle cx="32" cy="76" r="5"/><circle cx="50" cy="78" r="5"/><circle cx="70" cy="78" r="5"/><circle cx="88" cy="76" r="5"/><circle cx="38" cy="52" r="5"/><circle cx="60" cy="48" r="5"/><circle cx="82" cy="52" r="5"/><circle cx="34" cy="30" r="5"/><circle cx="60" cy="26" r="5"/><circle cx="86" cy="30" r="5"/></g></svg></button>
   </div>
   <a class="chan" href="https://www.youtube.com/@simtheseason" target="_blank" rel="noopener"><span class="yt" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M9 7l8 5-8 5z" fill="#C6FF00"/></svg></span><span><b>Watch THE SIM on YouTube</b><span>Simulated seasons, transfers and rivalries, recreated. New Shorts every day.</span></span></a>
+  <section class="trophies" id="trophiesHub" aria-label="Trophies"></section>
   <div style="display:flex;gap:8px;margin-bottom:10px"><button class="btn ghost sm" id="shareSite" style="flex:1">Share these games</button><a class="btn ghost sm" style="flex:1;text-align:center;text-decoration:none" href="https://www.youtube.com/@simtheseason" target="_blank" rel="noopener">YouTube channel</a></div>
   <p class="foot">Made by Sim The Season. Not affiliated with EA, any club or league. Ratings, values and Sim predictions are our own estimates, not tips.</p>
 </section>
@@ -205,4 +206,20 @@
 </body>
 </html>
 
+<style id="party">
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:9990;width:100%;height:100%}
+.trophies{position:relative;z-index:2;margin:14px 0 4px}
+.trophies h2{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--pink2);margin:0 0 8px;text-align:center}
+.trow{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;scroll-snap-type:x mandatory;scrollbar-width:none}
+.trow::-webkit-scrollbar{display:none}
+.tro{scroll-snap-align:start;flex:0 0 96px;min-height:104px;border-radius:18px;background:#ffffff10;border:1.5px solid #ffffff22;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8px 6px;color:#fff;font-size:13px;font-weight:800;line-height:1.2}
+.tro i{font-style:normal;font-size:30px;line-height:1;margin-bottom:6px}
+.tro.off{opacity:.8;filter:grayscale(1)}
+.tro.on{background:linear-gradient(160deg,#ffd23d33,#ff3f8e33);border-color:#ffd23d}
+.tro small{display:block;font-weight:600;font-size:12.5px;color:#ffffffcc;margin-top:3px}
+.cardbtn{margin-top:8px}
+.ttoast{position:fixed;left:50%;top:18px;transform:translateX(-50%);z-index:9995;background:linear-gradient(90deg,#ffd23d,#ff3f8e);color:#14061f;font-weight:900;padding:12px 18px;border-radius:16px;box-shadow:0 12px 30px -10px #000c;animation:tt 3.2s ease forwards}
+@keyframes tt{0%{opacity:0;transform:translate(-50%,-20px) scale(.9)}10%,85%{opacity:1;transform:translate(-50%,0) scale(1)}100%{opacity:0;transform:translate(-50%,-10px)}}
+@media (prefers-reduced-motion:reduce){.ttoast{animation:none}}
+</style>
 </body></html>

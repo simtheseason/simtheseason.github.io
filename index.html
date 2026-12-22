@@ -18,7 +18,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 </head>
 <body>
-<div id="app">
+<div id="app" role="main">
 <div class="pitch"></div>
 
 <section id="hub" class="screen" aria-label="Choose a game">
@@ -197,7 +197,7 @@
 
 <div id="xiPick" class="hidden" role="dialog" aria-modal="true" aria-label="Choose a player"><div class="sheet"><h2 id="xiPickT">Choose</h2><label class="sr" for="xiFind">Search players</label><input id="xiFind" placeholder="Search a player…" autocomplete="off" style="width:100%;margin-bottom:8px"><div class="psort" role="group" aria-label="Sort players"><button data-s="r" aria-pressed="true">Top rated</button><button data-s="v">Cheapest</button><button data-s="b">Best value</button><button data-s="a">Youngest</button></div><div class="phead" aria-hidden="true"><span>OVR</span><span>Player</span><span>Age</span><span>Value</span></div><div id="xiList"></div><button class="btn ghost" id="xiClose" style="margin-top:12px">Close</button></div></div>
 
-<canvas id="shards"></canvas><canvas id="ripples"></canvas>
+<canvas id="shards" aria-hidden="true"></canvas><canvas id="ripples" aria-hidden="true"></canvas>
 
 <script src="js1.js"></script><script src="js2.js"></script>
 <script src="js3.js"></script><script src="js4.js"></script>

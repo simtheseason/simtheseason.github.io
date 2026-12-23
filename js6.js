@@ -1,0 +1,1 @@
+!function(){let e=0;const s=document.body;addEventListener("scroll",()=>{s.classList.contains("is-scrolling")||s.classList.add("is-scrolling"),clearTimeout(e),e=setTimeout(()=>s.classList.remove("is-scrolling"),160)},{passive:!0,capture:!0}),document.addEventListener("visibilitychange",()=>document.documentElement.classList.toggle("page-hidden",document.hidden))}();

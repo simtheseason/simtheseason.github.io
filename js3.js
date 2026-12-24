@@ -113,7 +113,8 @@ $("#settings").addEventListener("click",t=>{"settings"===t.target.id&&$("#settin
 applySets();
 const H2=store.get("hist2",{});
 function save2(t,e){H2[TODAY]=Object.assign({},H2[TODAY],{[t]:e});store.set("hist2",H2)}
-function simPred(t,e){const n=TEAMS[t][2]/(TEAMS[t][3]||16)-TEAMS[e][2]/(TEAMS[e][3]||16)+.3;return n>1.1?[3,0]:n>.75?[2,0]:n>.3?[2,1]:n>.12?[1,0]:n>=-.12?[1,1]:n>-.3?[0,1]:n>-.7?[1,2]:n>-1.1?[0,2]:[0,3]}
+const SIM_PICKS={"HUL-LFC":[1,0]};
+function simPred(t,e){const n=SIM_PICKS[t+"-"+e];if(Array.isArray(n)&&2===n.length&&n.every(t=>Number.isInteger(t)&&t>=0&&t<10))return n;const s=TEAMS[t][2]/(TEAMS[t][3]||16)-TEAMS[e][2]/(TEAMS[e][3]||16)+.3;return s>1.1?[3,0]:s>.75?[2,0]:s>.3?[2,1]:s>.12?[1,0]:s>=-.12?[1,1]:s>-.3?[0,1]:s>-.7?[1,2]:s>-1.1?[0,2]:[0,3]}
 function ptsFor(t,e){return t[0]===e[0]&&t[1]===e[1]?3:Math.sign(t[0]-t[1])===Math.sign(e[0]-e[1])?1:0}
 let S=null;
 const simKey=()=>"simPicks|"+ROUND_NEXT.when+"|"+ROUND_LAST.when;

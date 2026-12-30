@@ -16,6 +16,32 @@
 <link rel="stylesheet" href="style.css">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style id="snap-css">
+.sgtop{display:flex;align-items:center;gap:14px;margin-bottom:10px}
+.emn{display:flex;gap:12px;align-items:center;background:#fff;color:#14061F;border-radius:16px;padding:10px;margin-bottom:12px;text-align:left}.emn svg{width:78px;height:78px;flex:none}.emn b{display:inline-block;background:#C8102E;color:#fff;font-size:13px;padding:2px 8px;border-radius:6px}.emn p{margin:6px 0 0;font-weight:700;font-size:16px;line-height:1.35;color:#14061F}
+@media (prefers-reduced-motion:no-preference){.emn{animation:emn .45s ease-out}@keyframes emn{from{transform:translateX(-24px);opacity:0}}}
+.sgkit{flex:none;width:84px;height:96px;border-radius:18px;border:3px solid #ffffff33;display:grid;place-items:center}
+.sgkit span{background:#14061F;color:#fff;font:400 26px/1 Anton,Impact,sans-serif;padding:9px 10px;border-radius:12px;min-width:36px;text-align:center}
+.sgtop h2{margin:0 0 4px;font-size:19px;line-height:1.25}.sgtop p{margin:0;color:var(--muted);font-size:14px;line-height:1.4}
+.sgc{display:grid;gap:8px;margin:0 0 12px;padding:0;list-style:none}
+.sgc li{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:50px;padding:8px 14px;border-radius:14px;background:#ffffff12;border:1.5px solid #ffffff1f}
+.sgc li b{font-size:17px;text-align:right}.sgc li span{color:var(--muted);font-size:14px}
+.sgc li.off b{color:var(--muted);font-weight:600;font-size:14px}
+.sgc li.new{border-color:#C6FF00}
+.sgin{position:relative;display:flex;gap:8px}.sgin input{flex:1;min-width:0;min-height:50px;border-radius:14px;border:2px solid #ffffff33;background:#10051a;color:#fff;font:600 17px Inter,system-ui,sans-serif;padding:0 14px}
+.sgin input:focus{outline:3px solid #C6FF00;outline-offset:1px}
+.sgin .btn{flex:none;width:auto;padding:0 18px;min-height:50px}
+.sgl{position:absolute;left:0;right:0;bottom:calc(100% + 6px);z-index:5;background:#22103a;border:1.5px solid #ffffff33;border-radius:14px;overflow:hidden}
+.sgl button{display:block;width:100%;text-align:left;min-height:46px;padding:8px 14px;background:none;border:0;border-bottom:1px solid #ffffff14;color:#fff;font:600 16px Inter,system-ui,sans-serif;cursor:pointer}
+.sgl button:hover,.sgl button.act{background:#ffffff1f}
+.sgw{min-height:22px;color:var(--muted);font-size:14px;margin:8px 0}
+.sgst{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.sgst div{background:#ffffff12;border-radius:14px;padding:10px}.sgst b{display:block;font:400 32px/1.1 Anton,Impact,sans-serif;color:#C6FF00}.sgst span{font-size:14px;color:var(--muted)}
+.sgem{font-size:26px;letter-spacing:3px;margin:10px 0}
+.c9{background:radial-gradient(120% 120% at 100% 100%,#C6FF0066,transparent 60%),linear-gradient(140deg,#3a1452,#1a0a2a)}
+.pvt{line-height:1.6;font-size:16px}.pvt h2{font-size:19px;margin:18px 0 4px}.pvt p{margin:0 0 8px}.pvt a{color:#C6FF00}
+.lnk{background:none;border:0;color:inherit;text-decoration:underline;text-underline-offset:3px;font:inherit;min-height:44px;padding:0 10px;cursor:pointer}
+#hub .hubbg,#hub .games{contain:layout style}
+</style>
 </head>
 <body>
 <div id="app" role="main">
@@ -36,10 +62,11 @@
     <rect x="50" y="98" width="32" height="6" rx="3" fill="#10051a" opacity=".5"/>
   </svg>
   <h1><span>PICK YOUR</span> <em>GAME</em></h1>
-  <p class="sub">Eight football games from Sim The Season. New puzzles every day.</p>
+  <p class="sub">Nine football games from Sim The Season. New puzzles every day.</p>
   <div class="ticker" role="region" aria-label="Latest Premier League results"><div id="tick"></div></div>
   <div class="wave" aria-hidden="true"><svg viewBox="0 0 800 46" preserveAspectRatio="none"><path d="M0 26 Q50 10 100 26 T200 26 T300 26 T400 26 T500 26 T600 26 T700 26 T800 26" fill="none" stroke="#C6FF00" stroke-opacity=".55" stroke-width="2"/></svg><svg viewBox="0 0 800 46" preserveAspectRatio="none"><path d="M0 30 Q50 44 100 30 T200 30 T300 30 T400 30 T500 30 T600 30 T700 30 T800 30" fill="none" stroke="#FF3F8E" stroke-opacity=".5" stroke-width="2"/></svg></div>
   <div class="games">
+    <button class="gt wide c9 reveal" id="goSNAP"><b>Guess the Player: Daily</b><span class="d">One player, four clues, one go. Everyone gets the same one.</span><span class="stt" id="sSnap"></span><svg class="art" viewBox="0 0 120 120" aria-hidden="true"><path d="M34 22l16-8q10 10 20 0l16 8 18 20-15 13-7-7v56H38V48l-7 7-15-13z" fill="#C6FF00"/><path d="M60 19v85h22V48l7 7 15-13-18-20-16-8q-5 5-10 5z" fill="#FF3F8E"/><text x="60" y="80" font-family="Anton,Impact,sans-serif" font-size="42" fill="#14061F" text-anchor="middle">?</text></svg></button>
     <button class="gt wide c1 reveal" id="goGTP"><b>Guess the Player</b><span class="d">Mystery players, career paths, trophies and Niche or Nah.</span><span class="stt" id="s1"></span><svg class="art" viewBox="0 0 120 120" aria-hidden="true"><g transform="rotate(-12 60 60)"><rect x="22" y="14" width="62" height="88" rx="10" fill="#2a1040" stroke="#C6FF00" stroke-width="4"/><rect x="40" y="22" width="62" height="88" rx="10" fill="#FF3F8E"/><text x="71" y="83" font-family="Anton,Impact,sans-serif" font-size="58" fill="#14061F" text-anchor="middle">?</text></g></svg></button>
     <button class="gt c2 reveal" id="goSIM"><b>Beat THE SIM</b><span class="d">Predict real Premier League scores.</span><span class="stt" id="s2"></span><svg class="art" viewBox="0 0 120 120" aria-hidden="true"><rect x="56" y="6" width="8" height="16" rx="4" fill="#C6FF00"/><circle cx="60" cy="8" r="7" fill="#C6FF00"/><rect x="14" y="22" width="92" height="80" rx="26" fill="#f1ecf7"/><rect x="24" y="34" width="72" height="44" rx="16" fill="#14061F"/><circle cx="45" cy="56" r="10" fill="#C6FF00"/><circle cx="75" cy="56" r="10" fill="#C6FF00"/><rect x="44" y="86" width="32" height="6" rx="3" fill="#14061F" opacity=".4"/></svg></button>
     <button class="gt c3 reveal" id="goTVN"><b>Then vs Now</b><span class="d">Which came first? What year?</span><span class="stt" id="s3"></span><svg class="art" viewBox="0 0 120 120" aria-hidden="true"><g transform="rotate(-10 60 60)"><rect x="8" y="30" width="104" height="64" rx="8" fill="#14061F" stroke="#A98CFF" stroke-width="4"/><rect x="22" y="42" width="76" height="26" rx="4" fill="#FF3F8E"/><circle cx="40" cy="55" r="8" fill="#14061F"/><circle cx="80" cy="55" r="8" fill="#14061F"/><rect x="34" y="76" width="52" height="10" rx="2" fill="#A98CFF"/><text x="60" y="60" font-family="Anton,Impact,sans-serif" font-size="10" fill="#14061F" text-anchor="middle">1992–2026</text></g></svg></button>
@@ -53,9 +80,18 @@
   <div class="todayS hidden" id="todayS" role="region" aria-label="Latest Short"><span class="tsl">LATEST SHORT</span><b id="tsT"></b><span class="tsm" id="tsM"></span><div class="tsb"><a class="btn sm" id="tsW" target="_blank" rel="noopener">▶ Watch it</a><button class="btn ghost sm" id="tsP" type="button">Play the game</button></div></div>
 <section class="trophies" id="trophiesHub" aria-label="Trophies"></section>
   <div style="display:flex;gap:8px;margin-bottom:10px"><button class="btn ghost sm" id="shareSite" style="flex:1">Share these games</button><a class="btn ghost sm" style="flex:1;text-align:center;text-decoration:none" href="https://www.youtube.com/@simtheseason" target="_blank" rel="noopener">YouTube channel</a></div>
-  <p class="foot">Made by Sim The Season. Not affiliated with EA, any club or league. Ratings, values and Sim predictions are our own estimates, not tips.</p>
+  <p class="foot">Made by Sim The Season. Unofficial fan game. Not affiliated with the Premier League, any club or EA. Ratings, values and Sim predictions are our own estimates, not tips.</p>
+  <p class="foot"><button type="button" class="lnk" id="goPriv">Privacy</button></p>
 </section>
 
+<section id="snap" class="screen hidden" aria-label="Guess the Player: Daily"><header><button class="icon" data-to="hub" aria-label="Back to games">‹</button><span class="brand">GUESS THE <b>PLAYER</b></span><span class="tvnScore" id="snapSt" aria-label="Current streak">0</span></header><div id="snapBody" class="gbody"></div><p class="foot">Unofficial fan game. Not affiliated with the Premier League, any club or EA.</p></section>
+<section id="privacy" class="screen hidden" aria-label="Privacy"><header><button class="icon" data-to="hub" aria-label="Back to games">‹</button><span class="brand"><b>PRIVACY</b></span><span style="width:40px"></span></header><div class="pvt">
+<p>Short version: we don't ask for your name, email or an account, and we don't use tracking cookies or adverts.</p>
+<h2>What is saved</h2><p>Your scores, streaks and settings are saved in your own browser, on your own device. We can't see them. Clear this site's data in your browser and they are gone.</p>
+<h2>Other companies</h2><p>The fonts come from Google Fonts and the site is hosted by GitHub Pages. Like any website, they receive your IP address when the page loads. See <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's privacy policy</a> and <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub's</a>.</p>
+<h2>YouTube links</h2><p>Links to our channel open YouTube, which has its own rules. Nothing from YouTube loads until you tap a link.</p>
+<h2>Questions</h2><p>Leave a comment on any <a href="https://www.youtube.com/@simtheseason" target="_blank" rel="noopener">Sim The Season</a> video.</p>
+<p class="hint2">Last updated: 29 December 2026.</p></div></section>
 <section id="hol" class="screen hidden" aria-label="Higher or Lower"><header><button class="icon" data-to="hub" aria-label="Back to games">‹</button><span class="brand">HIGHER <b>OR LOWER</b></span><span class="tvnScore" id="holPts" aria-label="Streak">0</span></header><div id="holBody" class="gbody"></div></section>
 <section id="grid" class="screen hidden" aria-label="Football Grid"><header><button class="icon" data-to="hub" aria-label="Back to games">‹</button><span class="brand">FOOTBALL <b>GRID</b></span><span class="tvnScore" id="gridPts" aria-label="Squares filled">0</span></header><div id="gridBody" class="gbody"></div></section>
 <section id="imp" class="screen hidden" aria-label="Imposter"><header><button class="icon" data-to="hub" aria-label="Back to games">‹</button><span class="brand"><b>IMPOSTER</b></span><span class="tvnScore" id="impPts" aria-label="Points">0</span></header><div id="impBody" class="gbody"></div></section>
@@ -226,4 +262,5 @@
 <style id="smooth-perf">body.is-scrolling *,body.is-scrolling *::before,body.is-scrolling *::after{animation-play-state:paused!important}html.page-hidden *{animation-play-state:paused!important}canvas{will-change:transform}</style>
 <script src="js6.js"></script>
 <script src="js7.js"></script>
+
 </body></html>
